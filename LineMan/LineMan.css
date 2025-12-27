@@ -1,0 +1,509 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navigater {
+  display: flex;
+  align-items: center;       /* จัดให้อยู่ตรงกลางแนวตั้ง */
+  justify-content: space-between; /* โลโก้ซ้าย เมนูขวา */
+  background-color: white;
+  padding: 20px 40px;
+  transition: 0.3s
+}
+.navigater a:hover{
+  color: teal; /* เปลี่ยนสีเมื่อชี้เมาส์ */
+}
+
+.logo img {
+  max-width: 160px;
+  height: auto;
+}
+
+.menu {
+  display: flex; 
+  gap: 40px; /* ระยะห่างระหว่างเมนู */
+  align-items: center;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #444;
+  font-weight: bold;
+  padding: 10px 0; /* padding แคบลงเพื่อให้อยู่บรรทัดเดียว */
+}
+
+.menu a.active {
+  color: teal;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* ให้เด้งลงมาจากข้างล่าง */
+  left: 0;
+  background-color: #00333b;
+  min-width: 180px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  color: white;
+}
+
+.dropdown-content a:hover {
+  background-color: teal;
+  color: #fff;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ทำเครื่องหมายสามเหลี่ยม ▼ */
+.dropdown > a::after {
+  content: " ▼";
+  font-size: 0.7em;
+}
+
+.hero {
+  background-image: url('https://cdn.prod.website-files.com/621c562c7c7fba5b71a6349a/659b5b9c7f8b7cf251fc1b99_%5BFood%5D%20Wongnai%20Merchant%20APP%20%E0%B9%82%E0%B8%89%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88!_Cover_MerchantCenterBanner-Mobile.jpg'); /* ที่อยู่รูปภาพ */
+  background-size: cover;       /* ให้รูปครอบเต็มพื้นที่ */
+  background-position: center;  /* จัดให้อยู่กลาง */
+  background-repeat: no-repeat; /* ไม่ให้ซ้ำ */
+  height: 500px;                 /* กำหนดความสูงของพื้นที่ */
+  display: flex;
+  align-items: center;          /* จัดข้อความให้อยู่กลางแนวตั้ง */
+  padding: 40px;
+  color: white;                 /* ให้ตัวอักษรเป็นสีขาว */
+
+}
+
+.foot{
+    background-color: #2f3640; /* สีน้ำเงินเข้มแบบในภาพ */
+  padding: 40px 20px;        /* เว้นช่องว่างรอบข้อความ */
+  text-align: center;        /* จัดข้อความตรงกลาง */
+}
+
+.foot h2{
+    color: white;              /* ตัวอักษรสีขาว */
+  font-weight: 700;          /* ตัวหนา */
+  font-size: 24px;           /* ขนาดตัวอักษร */
+  line-height: 1.5;          /* ระยะห่างบรรทัด */
+  white-space: normal;       /* ให้ตัดบรรทัดได้ */
+  margin: 0 auto;            /* ตั้ง margin อัตโนมัติ */
+  max-width: 600px;          /* จำกัดความกว้างข้อความเพื่อให้อ่านง่าย */
+}
+
+.foodDaly {
+    display: flex;             /* จัดให้เป็นแนวนอน */
+    align-items: center;       /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+    gap: 20px;                 /* ระยะห่างระหว่างรูปกับข้อความ */
+}
+
+.foodDaly img{
+  height: 600px;
+  padding: 40px;
+}
+
+.foodText h1{
+  font-weight: bold;
+  color: #2f3640;
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.boldG{
+  color: rgb(3, 191, 3);
+  font-size: 30px;
+  margin-bottom: 10px
+}
+
+.Textsm{
+  color: #444;
+  font-size: 20px;
+  margin-bottom: 30px;
+  line-height: 1.5; /* ระยะห่างระหว่างบรรทัด */
+  margin-right: 20px;
+  text-align: justify;
+}
+
+.foodDaly ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.foodDaly a {
+    display: inline-block;       /* ให้เป็น block เล็ก ปรับขนาดได้ */
+    padding: 10px 25px;          /* ระยะห่างในปุ่ม */
+    background-color: rgb(3, 191, 3);   /* พื้นหลังปุ่ม (เขียว) */
+    color: white;                /* สีตัวอักษร */
+    text-decoration: none;       /* เอาเส้นใต้ลิงก์ออก */
+    border-radius: 999px;          /* มุมโค้ง */
+    font-weight: bold;           /* ตัวหนา */
+    transition:  0.3s; /* เอฟเฟกต์เวลา hover */
+    font-size: 30px;
+}
+
+.foodDaly a:hover {
+    background-color:#a1a1a1;   /* เปลี่ยนสีเมื่อชี้เมาส์ */
+}
+
+.mart{
+  display: flex;
+  align-items: center;
+}
+
+.mart-text {
+    display: flex;
+    flex-direction: column; /* ให้ข้อความเรียงลงมา */
+    gap: 8px; /* ระยะห่างระหว่างบรรทัด */
+}
+
+.mart img {
+    height: 600px;
+  padding: 40px;
+}
+
+.mart-text h1{
+  font-weight: bold;
+  color: #2f3640;
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+.mart-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* ระยะห่างระหว่างบรรทัด */
+    padding-left: 30px; /* ขยับข้อความออกจากขอบซ้าย */
+}
+
+.mart-text a{
+   display: inline-block;       /* ให้เป็น block เล็ก ปรับขนาดได้ */
+    padding: 10px 25px;          /* ระยะห่างในปุ่ม */
+    background-color: rgb(3, 191, 3);   /* พื้นหลังปุ่ม (เขียว) */
+    color: white;                /* สีตัวอักษร */
+    text-decoration: none;       /* เอาเส้นใต้ลิงก์ออก */
+    border-radius: 999px;          /* มุมโค้ง */
+    font-weight: bold;           /* ตัวหนา */
+    transition:  0.3s; /* เอฟเฟกต์เวลา hover */
+    font-size: 30px;
+    /* margin-top: 20px; */
+
+}
+
+.mart-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mart-text a:hover{
+  background-color: #a1a1a1;
+}
+
+.Massenger{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.massentext {
+  flex: 1;
+}
+
+.Massenger img{
+  width: 600px;
+}
+
+.massentext h1{
+  font-weight: bold;
+  color: #2f3640;
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.massentext a{
+  display: inline-block;
+  padding: 10px 25px;
+  background-color: rgb(3, 191, 3);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: 30px;
+}
+
+.massentext ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.massentext a:hover{
+  background-color: #a1a1a1;
+} 
+
+.rider{
+  display: flex;
+  align-items: center;
+}
+
+.ride{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rider img{
+  width: 700px;
+}
+
+.ride h1{
+  font-weight: bold;
+  color: #2f3640;
+  font-size: 50px;
+}
+
+.ride a{
+  display: inline-block;
+  padding: 10px 25px;
+  background-color: rgb(3, 191, 3);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 30px;
+  transition: 0.3s;
+}
+
+.ride ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ride a:hover{
+  background-color: #a1a1a1; /* เปลี่ยนสีเมื่อชี้เมาส์ */
+}
+
+.footer {
+  background-color: #373636; /* พื้นหลังสีดำ */
+  color: #fff;
+  padding: 40px 80px 20px;
+  font-family: "Sarabun", sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.footer-left {
+  max-width: 200px;
+}
+
+.footer-left img {
+  width: 30px; /* ปรับขนาดโลโก้ */
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 20px;
+  margin-bottom: 15px;
+}
+
+.footer-left p {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.social a img {
+  width: 24px;
+  margin-right: 10px;
+  filter: brightness(0) invert(1); /* ทำให้ไอคอนเป็นสีขาว */
+}
+
+.footer-right {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-col{
+  flex: 0.5;
+  min-width: 100px; /* กำหนดความกว้างขั้นต่ำ */
+  margin-left: 100px;
+}
+
+.footer-col h4 {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.footer-col a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  color: #00bfa5; /* hover เป็นเขียว LINE MAN */
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.footer-bottom a {
+  margin: 0 15px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
+@media (max-width: 1024px) {
+  .menu {
+    gap: 20px;
+  }
+
+  .hero {
+    height: 400px;
+    padding: 20px;
+  }
+
+  .foodDaly img,
+  .mart img,
+  .Massenger img,
+  .rider img {
+    height: 400px;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .foodText h1,
+  .mart-text h1,
+  .massentext h1,
+  .ride h1 {
+    font-size: 36px;
+  }
+}
+
+/* Reponsive */
+@media (max-width: 768px) {
+  .navigater {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu {
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .hero {
+    height: 300px;
+    padding: 20px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .foodDaly,
+  .mart,
+  .Massenger,
+  .rider {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .foodText h1,
+  .mart-text h1,
+  .massentext h1,
+  .ride h1 {
+    font-size: 28px;
+  }
+
+  .foodDaly a,
+  .mart-text a,
+  .massentext a,
+  .ride a {
+    font-size: 20px;
+    padding: 8px 20px;
+    margin-bottom: 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 20px;
+
+  }
+
+  .footer-right {
+    flex-direction: column;
+    gap: 20px;
+    margin-left: 0;
+  }
+
+  .footer-col {
+    margin-left: 0;
+  }
+}
+
+/* Extra Small Mobile (<=480px) */
+@media (max-width: 480px) {
+  .logo img {
+    max-width: 120px;
+  }
+
+  .hero {
+    height: 220px;
+  }
+
+  .foodText h1,
+  .mart-text h1,
+  .massentext h1,
+  .ride h1 {
+    font-size: 22px;
+  }
+
+  .boldG {
+    font-size: 18px;
+  }
+
+  .Textsm {
+    font-size: 14px;
+  }
+
+  .foodDaly a,
+  .mart-text a,
+  .massentext a,
+  .ride a {
+    font-size: 16px;
+    padding: 6px 15px;
+  }
+}
+
+

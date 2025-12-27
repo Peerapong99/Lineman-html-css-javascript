@@ -1,0 +1,319 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.navigater {
+  display: flex;
+  align-items: center;       /* จัดให้อยู่ตรงกลางแนวตั้ง */
+  justify-content: space-between; /* โลโก้ซ้าย เมนูขวา */
+  background-color: white;
+  padding: 20px 40px;
+  transition: 0.3s
+}
+.navigater a:hover{
+  color: teal; /* เปลี่ยนสีเมื่อชี้เมาส์ */
+}
+
+.logo img {
+  max-width: 160px;
+  height: auto;
+}
+
+.menu {
+  display: flex; 
+  gap: 40px; /* ระยะห่างระหว่างเมนู */
+  align-items: center;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #444;
+  font-weight: bold;
+  padding: 10px 0; /* padding แคบลงเพื่อให้อยู่บรรทัดเดียว */
+}
+
+.menu a.active {
+  color: teal;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* ให้เด้งลงมาจากข้างล่าง */
+  left: 0;
+  background-color: #00333b;
+  min-width: 180px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  color: white;
+}
+
+.dropdown-content a:hover {
+  background-color: teal;
+  color: #fff;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ทำเครื่องหมายสามเหลี่ยม ▼ */
+.dropdown > a::after {
+  content: " ▼";
+  font-size: 0.7em;
+}
+
+.hero{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 100px;
+    background-color: #f7f7f7;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+.hero-text h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: rgb(7, 7, 83);
+}
+
+.hero-text p{
+    font-size: 25px;
+    color: #444;
+}
+
+.hero-text a{
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #00b14f;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    border-radius: 999px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-text a:hover{
+   background-color: #adadad;
+}
+
+.content-slide {
+    align-items: center;
+}
+
+.img-slide img{
+  width: 100%;
+  max-width: 700px;
+  border-radius: 10px;
+  margin: 20px auto;
+  display: block;
+}
+
+.content-textslide{
+    text-align: center;
+    margin: 20px 0;
+    font-weight: bold;
+    font-size: 25px;
+    color: rgb(7, 7, 83);
+}
+
+.features-header{
+    text-align: center;
+    margin: 40px 0;
+    font-weight: bold;
+    font-size: 25px;
+    color: rgb(7, 7, 83);
+}
+
+.features{
+    display: flex;
+  align-items: center;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  gap: 50px; /* ระยะห่างระหว่างรูปกับข้อความ */
+}
+
+.features img{
+    width: 300px;
+  flex-shrink: 0; /* ป้องกันภาพหด */
+}
+.features div{
+    flex: 1; /* ให้ข้อความยืดเต็มที่ */
+}
+.features h3{
+    font-size: 30px;
+  margin-bottom: 10px;
+  color: #00a844; /* เขียว */
+}
+
+.features p {
+  font-size: 20px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.reasons {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 20px;
+  font-family: "Sarabun", sans-serif;
+  color: rgb(7, 7, 83);
+}
+
+.reasons h2 {
+  text-align: center;
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.reasons h3 {
+  text-align: center;
+  font-size: 45px;
+  font-weight: bold;
+  color: rgb(7, 7, 83);
+  margin-bottom: 40px;
+}
+
+.reason {
+  margin-bottom: 25px;
+}
+
+.reason p {
+  font-size: 25px;
+  line-height: 1.6;
+  color: #222;
+}
+
+.reason span {
+  font-weight: bold;
+  color: #00a844; /* เขียว */
+}
+
+.content-text h2{
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+  color: rgb(7, 7, 83);
+  margin-bottom: 20px;
+}
+
+.content-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.content-img img{
+  width: 100%;
+  max-width: 600px;       /* กำหนดไม่ให้กว้างเกิน */
+  border-radius: 12px;    /* ขอบโค้งมน */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* ใส่เงาเบาๆ */
+  margin-bottom: 20px;
+}
+
+.footer {
+  background-color: #373636; /* พื้นหลังสีดำ */
+  color: #fff;
+  padding: 40px 80px 20px;
+  font-family: "Sarabun", sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.footer-left {
+  max-width: 200px;
+}
+
+.footer-left img {
+  width: 30px; /* ปรับขนาดโลโก้ */
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 20px;
+  margin-bottom: 15px;
+}
+
+.footer-left p {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.social a img {
+  width: 24px;
+  margin-right: 10px;
+  filter: brightness(0) invert(1); /* ทำให้ไอคอนเป็นสีขาว */
+}
+
+.footer-right {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-col{
+  flex: 0.5;
+  min-width: 100px; /* กำหนดความกว้างขั้นต่ำ */
+  margin-left: 100px;
+}
+
+.footer-col h4 {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.footer-col a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  color: #00bfa5; /* hover เป็นเขียว LINE MAN */
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.footer-bottom a {
+  margin: 0 15px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
